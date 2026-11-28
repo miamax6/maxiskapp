@@ -254,7 +254,7 @@ fieldset.card legend{font:600 15px var(--f-head);padding:0 6px;display:flex;alig
 <script src="qrcode.js"></script>
 <script>
 "use strict";
-const VERSION = "4.4.3";
+const VERSION = "4.5.0";
 
 const LS = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -343,6 +343,7 @@ if (cfg.v < 6){
   cfg.favs = (cfg.favs || []).filter(id => id !== "tricount");
   cfg.v = 6; LS.put(K.cfg, cfg);
 }
+try { sessionStorage.removeItem("maxisk.from"); } catch(e){}
 let usage = LS.json(K.use, {});
 const save = () => LS.put(K.cfg, cfg);
 
@@ -503,6 +504,7 @@ function activate(id){
   const tg = target(tile);
   if (tg.todo){ openTile(id); toast("Indique ce que cette appli doit ouvrir sur cet appareil"); return; }
   countUse(id); if (navigator.vibrate) navigator.vibrate(8);
+  try { sessionStorage.setItem("maxisk.from", "1"); } catch(e){}   // nos applis affichent alors un bouton maison
   location.href = tg.href;
 }
 const stage = $("#stage");
